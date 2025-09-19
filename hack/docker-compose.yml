@@ -1,0 +1,24 @@
+version: "3"
+
+services:
+
+  node-atualiza-integrador:
+    image: node:18
+    container_name: node_atualiza_integrador
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+    - "3000:3000"
+    command: npm run start:dev:mxm
+
+  db:
+    image: postgres:12.5
+    restart: always
+    container_name: pgsql_12
+    environment:
+      POSTGRES_DB: kvargas
+      POSTGRES_PASSWORD: kvargas
+    ports:
+      - 5431:5432

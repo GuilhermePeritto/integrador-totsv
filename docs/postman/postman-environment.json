@@ -1,0 +1,15 @@
+{
+	"id": "54dde9e2-14bb-4185-9528-2f0fcfef6ca2",
+	"name": "Atualiza Integrador - Local",
+	"values": [
+		{
+			"key": "host",
+			"value": "localhost:3000",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2023-11-17T13:49:47.455Z",
+	"_postman_exported_using": "Postman/10.20.0"
+}

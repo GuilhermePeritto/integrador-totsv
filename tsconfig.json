@@ -1,0 +1,324 @@
+{
+  "compilerOptions": {
+    "resolveJsonModule": true,
+    "module": "commonjs",
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2021",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "incremental": true,
+    "skipLibCheck": true,
+    "strictNullChecks": false,
+    "noImplicitAny": false,
+    "strictBindCallApply": false,
+    "forceConsistentCasingInFileNames": false,
+    "noFallthroughCasesInSwitch": false,
+    "paths": {
+      "@app/database": [
+        "libs/database/src"
+      ],
+      "@app/database/*": [
+        "libs/database/src/*"
+      ],
+      "@app/unidade": [
+        "libs/unidade/src"
+      ],
+      "@app/unidade/*": [
+        "libs/unidade/src/*"
+      ],
+      "@app/cidade": [
+        "libs/cidade/src"
+      ],
+      "@app/cidade/*": [
+        "libs/cidade/src/*"
+      ],
+      "@app/estado": [
+        "libs/estado/src"
+      ],
+      "@app/estado/*": [
+        "libs/estado/src/*"
+      ],
+      "@app/movimentacao-localizacao": [
+        "libs/movimentacao-localizacao/src"
+      ],
+      "@app/movimentacao-localizacao/*": [
+        "libs/movimentacao-localizacao/src/*"
+      ],
+      "@app/arquivo-baixa": [
+        "libs/arquivo-baixa/src"
+      ],
+      "@app/arquivo-baixa/*": [
+        "libs/arquivo-baixa/src/*"
+      ],
+      "@app/documento-patrimonio": [
+        "libs/documento-patrimonio/src"
+      ],
+      "@app/documento-patrimonio/*": [
+        "libs/documento-patrimonio/src/*"
+      ],
+      "@app/empenho-patrimonio": [
+        "libs/empenho-patrimonio/src"
+      ],
+      "@app/empenho-patrimonio/*": [
+        "libs/empenho-patrimonio/src/*"
+      ],
+      "@app/etiqueta": [
+        "libs/etiqueta/src"
+      ],
+      "@app/etiqueta/*": [
+        "libs/etiqueta/src/*"
+      ],
+      "@app/garantia": [
+        "libs/garantia/src"
+      ],
+      "@app/garantia/*": [
+        "libs/garantia/src/*"
+      ],
+      "@app/grupo-fiscal": [
+        "libs/grupo-fiscal/src"
+      ],
+      "@app/grupo-fiscal/*": [
+        "libs/grupo-fiscal/src/*"
+      ],
+      "@app/grupo-permissao": [
+        "libs/grupo-permissao/src"
+      ],
+      "@app/grupo-permissao/*": [
+        "libs/grupo-permissao/src/*"
+      ],
+      "@app/grupo-permissao-usuario": [
+        "libs/grupo-permissao-usuario/src"
+      ],
+      "@app/grupo-permissao-usuario/*": [
+        "libs/grupo-permissao-usuario/src/*"
+      ],
+      "@app/inventario-envio": [
+        "libs/inventario-envio/src"
+      ],
+      "@app/inventario-envio/*": [
+        "libs/inventario-envio/src/*"
+      ],
+      "@app/inventario-programado": [
+        "libs/inventario-programado/src"
+      ],
+      "@app/inventario-programado/*": [
+        "libs/inventario-programado/src/*"
+      ],
+      "@app/inventario-tag": [
+        "libs/inventario-tag/src"
+      ],
+      "@app/inventario-tag/*": [
+        "libs/inventario-tag/src/*"
+      ],
+      "@app/inventario-tag-item": [
+        "libs/inventario-tag-item/src"
+      ],
+      "@app/inventario-tag-item/*": [
+        "libs/inventario-tag-item/src/*"
+      ],
+      "@app/licenciamento": [
+        "libs/licenciamento/src"
+      ],
+      "@app/licenciamento/*": [
+        "libs/licenciamento/src/*"
+      ],
+      "@app/localizacao-inventario-programado": [
+        "libs/localizacao-inventario-programado/src"
+      ],
+      "@app/localizacao-inventario-programado/*": [
+        "libs/localizacao-inventario-programado/src/*"
+      ],
+      "@app/lote-impressao": [
+        "libs/lote-impressao/src"
+      ],
+      "@app/lote-impressao/*": [
+        "libs/lote-impressao/src/*"
+      ],
+      "@app/lote-impressao-item": [
+        "libs/lote-impressao-item/src"
+      ],
+      "@app/lote-impressao-item/*": [
+        "libs/lote-impressao-item/src/*"
+      ],
+      "@app/lote-impressao-item-tag": [
+        "libs/lote-impressao-item-tag/src"
+      ],
+      "@app/lote-impressao-item-tag/*": [
+        "libs/lote-impressao-item-tag/src/*"
+      ],
+      "@app/malote": [
+        "libs/malote/src"
+      ],
+      "@app/malote/*": [
+        "libs/malote/src/*"
+      ],
+      "@app/manutencao-item": [
+        "libs/manutencao-item/src"
+      ],
+      "@app/manutencao-item/*": [
+        "libs/manutencao-item/src/*"
+      ],
+      "@app/manutencao-orcamento": [
+        "libs/manutencao-orcamento/src"
+      ],
+      "@app/manutencao-orcamento/*": [
+        "libs/manutencao-orcamento/src/*"
+      ],
+      "@app/manutencao-solicitacao": [
+        "libs/manutencao-solicitacao/src"
+      ],
+      "@app/manutencao-solicitacao/*": [
+        "libs/manutencao-solicitacao/src/*"
+      ],
+      "@app/movimentacao-localizacao-item": [
+        "libs/movimentacao-localizacao-item/src"
+      ],
+      "@app/movimentacao-localizacao-item/*": [
+        "libs/movimentacao-localizacao-item/src/*"
+      ],
+      "@app/movimentacao-localizacao-item-tag": [
+        "libs/movimentacao-localizacao-item-tag/src"
+      ],
+      "@app/movimentacao-localizacao-item-tag/*": [
+        "libs/movimentacao-localizacao-item-tag/src/*"
+      ],
+      "@app/nota-fiscal": [
+        "libs/nota-fiscal/src"
+      ],
+      "@app/nota-fiscal/*": [
+        "libs/nota-fiscal/src/*"
+      ],
+      "@app/nota-fiscal-item": [
+        "libs/nota-fiscal-item/src"
+      ],
+      "@app/nota-fiscal-item/*": [
+        "libs/nota-fiscal-item/src/*"
+      ],
+      "@app/parametro": [
+        "libs/parametro/src"
+      ],
+      "@app/parametro/*": [
+        "libs/parametro/src/*"
+      ],
+      "@app/patrimonio-condicao": [
+        "libs/patrimonio-condicao/src"
+      ],
+      "@app/patrimonio-condicao/*": [
+        "libs/patrimonio-condicao/src/*"
+      ],
+      "@app/patrimonio-relacionamento": [
+        "libs/patrimonio-relacionamento/src"
+      ],
+      "@app/patrimonio-relacionamento/*": [
+        "libs/patrimonio-relacionamento/src/*"
+      ],
+      "@app/problema-importacao": [
+        "libs/problema-importacao/src"
+      ],
+      "@app/problema-importacao/*": [
+        "libs/problema-importacao/src/*"
+      ],
+      "@app/produto": [
+        "libs/produto/src"
+      ],
+      "@app/produto/*": [
+        "libs/produto/src/*"
+      ],
+      "@app/produto-acabado": [
+        "libs/produto-acabado/src"
+      ],
+      "@app/produto-acabado/*": [
+        "libs/produto-acabado/src/*"
+      ],
+      "@app/produto-caracteristica": [
+        "libs/produto-caracteristica/src"
+      ],
+      "@app/produto-caracteristica/*": [
+        "libs/produto-caracteristica/src/*"
+      ],
+      "@app/produto-tag": [
+        "libs/produto-tag/src"
+      ],
+      "@app/produto-tag/*": [
+        "libs/produto-tag/src/*"
+      ],
+      "@app/reavaliacao-item": [
+        "libs/reavaliacao-item/src"
+      ],
+      "@app/reavaliacao-item/*": [
+        "libs/reavaliacao-item/src/*"
+      ],
+      "@app/registro-evento-patrimonio": [
+        "libs/registro-evento-patrimonio/src"
+      ],
+      "@app/registro-evento-patrimonio/*": [
+        "libs/registro-evento-patrimonio/src/*"
+      ],
+      "@app/registro-impressao": [
+        "libs/registro-impressao/src"
+      ],
+      "@app/registro-impressao/*": [
+        "libs/registro-impressao/src/*"
+      ],
+      "@app/relatorio": [
+        "libs/relatorio/src"
+      ],
+      "@app/relatorio/*": [
+        "libs/relatorio/src/*"
+      ],
+      "@app/remessa": [
+        "libs/remessa/src"
+      ],
+      "@app/remessa/*": [
+        "libs/remessa/src/*"
+      ],
+      "@app/remessa-item": [
+        "libs/remessa-item/src"
+      ],
+      "@app/remessa-item/*": [
+        "libs/remessa-item/src/*"
+      ],
+      "@app/seguro-item": [
+        "libs/seguro-item/src"
+      ],
+      "@app/seguro-item/*": [
+        "libs/seguro-item/src/*"
+      ],
+      "@app/manutencao-tipo": [
+        "libs/manutencao-tipo/src"
+      ],
+      "@app/manutencao-tipo/*": [
+        "libs/manutencao-tipo/src/*"
+      ],
+      "@app/usuario-unidade": [
+        "libs/usuario-unidade/src"
+      ],
+      "@app/usuario-unidade/*": [
+        "libs/usuario-unidade/src/*"
+      ],
+      "@app/common-base": [
+        "libs/common-base/src"
+      ],
+      "@app/common-base/*": [
+        "libs/common-base/src/*"
+      ],
+      "libs/responsavel": [
+        "libs/responsavel/src"
+      ],
+      "libs/responsavel/*": [
+        "libs/responsavel/src/*"
+      ],
+      "@app/controle-sincronizacao-patrimonio-mxm": [
+        "libs/controle-sincronizacao-patrimonio-mxm/src"
+      ],
+      "@app/controle-sincronizacao-patrimonio-mxm/*": [
+        "libs/controle-sincronizacao-patrimonio-mxm/src/*"
+      ]
+    }
+  }
+}

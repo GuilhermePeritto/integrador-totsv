@@ -1,0 +1,116 @@
+image:
+  repository: registry.labtrack.cloud/go2dev-projetos/go-admin-api
+  tag: student
+  pullPolicy: Always
+
+replicaCount: 1
+
+labels:
+  owner: go2dev
+  app: go-teens-student-api
+  tier: api
+  environment: test
+
+ annotations:
+   pipeline: ${CI_PIPELINE_ID}
+   version: $CI_COMMIT_REF_SLUG
+
+pdb:
+  enabled: false
+  minAvailable: 1
+
+ports:
+  http:
+    containerPort: ${STUDENT_PORT}
+
+metrics:
+  enabled: false
+
+hpa:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 2
+  targetCPUUtilizationPercentage: 90
+
+livenessProbe:
+  enabled: true
+  initialDelaySeconds: 35
+  type: http
+  path: /application/health
+  port: ${STUDENT_PORT}
+
+readinessProbe:
+  enabled: true
+  initialDelaySeconds: 35
+  type: http
+  path: /application/health
+  port: ${STUDENT_PORT}
+
+ingress:
+  enabled: true
+  hosts:
+    - url: test.api.go2dev.cloud
+      path: /
+
+resources:
+  limits:
+    cpu: 1000m
+    memory: 256M
+  requests:
+    cpu: 0.2
+    memory: 128M
+
+tolerations:
+  - effect: NoSchedule
+    key: nodegroup
+    operator: Equal
+    value: "applications-test"
+
+affinity:
+  nodeAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: nodegroup
+              operator: In
+              values:
+                - applications-test
+  podAntiAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchExpressions:
+            - key: app
+              operator: In
+              values:
+                - student
+        topologyKey: "kubernetes.io/hostname"
+
+config:
+  applicationVars: { }
+  environmentVars:
+    - name: DB_HOST
+      value: '${DB_HOST}'
+    - name: DB_PORT
+      value: 5432
+    - name: DB_USER
+      value: '${DB_USER}'
+    - name: DB_PASS
+      value: '${DB_PASS}'
+    - name: DB_NAME
+      value: '${DB_NAME}'
+    - name: DB_LOGGING
+      value: '${DB_LOGGING}'
+    - name: DB_SYNC
+      value: '${DB_SYNC}'
+    - name: JWT_SECRET
+      value: 'xKLSSg8v5miyUAaNDfuVPsDQKNZ6QzhvpFsQkrtpktQfgiY698ZuYwvSbxzKBDt4saX6nvwPBJvTMWiVAX84hFkDwiy5afx9Y49f5VDx3NuafsAbFNfQx2y3c9mmxUnn'
+    - name: HASH_SALT
+      value: '$2b$10$PuInzBXozRGT8WQ4DE6py.'
+    - name: PASSWORD_MIN
+      value: '${PASSWORD_MIN}'
+    - name: PASSWORD_MAX
+      value: '${PASSWORD_MAX}'
+    - name: STUDENT_PORT
+      value: '${STUDENT_PORT}'
+    - name: ADMIN_PORT
+      value: '${ADMIN_PORT}'

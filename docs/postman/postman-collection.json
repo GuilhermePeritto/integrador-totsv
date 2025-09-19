@@ -1,0 +1,731 @@
+{
+	"info": {
+		"_postman_id": "9d709449-8d96-48a5-aa88-fd81b73b85f8",
+		"name": "Atualiza Integrador",
+		"description": "Em caso de envio incorreto do cabeçalho **x-api-key**, a API retornará o seguinte erro HTTP:\n\n```\n{\n    \"message\": \"Envie um x-api-key válido\",\n    \"error\": \"Não autorizado\",\n    \"statusCode\": 401\n}\n\n ```",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "20567918"
+	},
+	"item": [
+		{
+			"name": "Patrimônio",
+			"item": [
+				{
+					"name": "Responsáveis",
+					"item": [
+						{
+							"name": "Listar",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/responsaveis?integracao_id=CAROLINECORREA",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"responsaveis"
+									],
+									"query": [
+										{
+											"key": "integracao_id",
+											"value": "CAROLINECORREA"
+										}
+									]
+								},
+								"description": "Permite realizar buscas query strings por qualquer campo da tabela 'patrimonio.responsavel'"
+							},
+							"response": [
+								{
+									"name": "Listar",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{host}}/responsaveis?integracao_id=CAROLINECORREA",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"responsaveis"
+											],
+											"query": [
+												{
+													"key": "integracao_id",
+													"value": "CAROLINECORREA"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "493"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"1ed-WI7Kb3QN1dRmah7ePV1MBYDPE9k\""
+										},
+										{
+											"key": "Date",
+											"value": "Fri, 17 Nov 2023 13:23:07 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "[\n    {\n        \"id\": 2243,\n        \"created\": \"2023-11-07T20:05:01.368Z\",\n        \"created_by\": \"INTEGRADOR_MXM\",\n        \"updated\": null,\n        \"updated_by\": null,\n        \"cpf\": \"00000000000\",\n        \"database_id\": \"1\",\n        \"funcao\": null,\n        \"matricula\": null,\n        \"nome\": \"Caroline Lopes Correa\",\n        \"deleted\": false,\n        \"uuid\": \"47a1b74c-8ef3-4623-b93f-7cbc53a93373\",\n        \"integracao_id\": \"CAROLINECORREA\",\n        \"last_saved_by_integration\": true,\n        \"celular\": null,\n        \"email\": null,\n        \"bairro\": null,\n        \"cep\": null,\n        \"compl_endereco\": null,\n        \"logradouro\": null,\n        \"numero\": null,\n        \"site\": null,\n        \"telefone\": null,\n        \"cidade_id\": null\n    }\n]"
+								}
+							]
+						},
+						{
+							"name": "Recuperar por ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/responsaveis/:id",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"responsaveis",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "2243"
+										}
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Recuperar por ID ou IntegracaoID",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{host}}/responsaveis/:code",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"responsaveis",
+												":code"
+											],
+											"variable": [
+												{
+													"key": "code",
+													"value": "2243"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "491"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"1eb-mqEl2NAgvd11mpUq/yM1j35Aiis\""
+										},
+										{
+											"key": "Date",
+											"value": "Fri, 17 Nov 2023 13:28:10 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"id\": 2243,\n    \"created\": \"2023-11-07T20:05:01.368Z\",\n    \"created_by\": \"INTEGRADOR_MXM\",\n    \"updated\": null,\n    \"updated_by\": null,\n    \"cpf\": \"00000000000\",\n    \"database_id\": \"1\",\n    \"funcao\": null,\n    \"matricula\": null,\n    \"nome\": \"Caroline Lopes Correa\",\n    \"deleted\": false,\n    \"uuid\": \"47a1b74c-8ef3-4623-b93f-7cbc53a93373\",\n    \"integracao_id\": \"CAROLINECORREA\",\n    \"last_saved_by_integration\": true,\n    \"celular\": null,\n    \"email\": null,\n    \"bairro\": null,\n    \"cep\": null,\n    \"compl_endereco\": null,\n    \"logradouro\": null,\n    \"numero\": null,\n    \"site\": null,\n    \"telefone\": null,\n    \"cidade_id\": null\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Localizações",
+					"item": [
+						{
+							"name": "Listar",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/localizacoes?responsavel_id=646",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"localizacoes"
+									],
+									"query": [
+										{
+											"key": "responsavel_id",
+											"value": "646"
+										}
+									]
+								},
+								"description": "Permite realizar buscas query strings por qualquer campo da tabela 'patrimonio.localizacoes'"
+							},
+							"response": [
+								{
+									"name": "Listar",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{host}}/localizacoes?responsavel_id=646",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"localizacoes"
+											],
+											"query": [
+												{
+													"key": "responsavel_id",
+													"value": "646"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "12738"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"31c2-w3EyVsC1fdpFKluNuTh91jmy7ZU\""
+										},
+										{
+											"key": "Date",
+											"value": "Fri, 17 Nov 2023 13:32:30 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "[\n    {\n        \"id\": 3515,\n        \"created\": \"2021-12-03T13:48:50.276Z\",\n        \"created_by\": \"Administrador Teste alterado\",\n        \"updated\": \"2022-01-04T17:00:47.746Z\",\n        \"updated_by\": \"Administrador Teste alterado\",\n        \"database_id\": \"1\",\n        \"descricao\": \"Teste mobile\",\n        \"unidade_id\": \"1\",\n        \"localizacao_pai_id\": null,\n        \"possui_itens\": false,\n        \"responsavel_id\": \"646\",\n        \"deleted\": true,\n        \"uuid\": \"f5aa808c-1888-4afd-9f11-4641ecfbd148\",\n        \"codigo_contabil\": null,\n        \"ordem_hierarquica\": null,\n        \"integracao_id\": null,\n        \"last_saved_by_integration\": false,\n        \"bairro\": null,\n        \"cep\": null,\n        \"compl_endereco\": null,\n        \"logradouro\": null,\n        \"numero\": null,\n        \"cidade_id\": null,\n        \"email\": null,\n        \"telefone\": null,\n        \"nivel\": null,\n        \"organograma_id\": \"2262\",\n        \"celular\": null\n    }\n]"
+								}
+							]
+						},
+						{
+							"name": "Recuperar por ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/localizacoes/:id",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"localizacoes",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "3515"
+										}
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Recuperar por ID",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{host}}/localizacoes/:id",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"localizacoes",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "3515"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "646"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"286-vQoNbTs2s+Ke4t13mWyGXLZdWX4\""
+										},
+										{
+											"key": "Date",
+											"value": "Fri, 17 Nov 2023 13:33:42 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"id\": 3515,\n    \"created\": \"2021-12-03T13:48:50.276Z\",\n    \"created_by\": \"Administrador Teste alterado\",\n    \"updated\": \"2022-01-04T17:00:47.746Z\",\n    \"updated_by\": \"Administrador Teste alterado\",\n    \"database_id\": \"1\",\n    \"descricao\": \"Teste mobile\",\n    \"unidade_id\": \"1\",\n    \"localizacao_pai_id\": null,\n    \"possui_itens\": false,\n    \"responsavel_id\": \"646\",\n    \"deleted\": true,\n    \"uuid\": \"f5aa808c-1888-4afd-9f11-4641ecfbd148\",\n    \"codigo_contabil\": null,\n    \"ordem_hierarquica\": null,\n    \"integracao_id\": null,\n    \"last_saved_by_integration\": false,\n    \"bairro\": null,\n    \"cep\": null,\n    \"compl_endereco\": null,\n    \"logradouro\": null,\n    \"numero\": null,\n    \"cidade_id\": null,\n    \"email\": null,\n    \"telefone\": null,\n    \"nivel\": null,\n    \"organograma_id\": \"2262\",\n    \"celular\": null\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Estados de Conservação",
+					"item": [
+						{
+							"name": "Listar",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/estados-conservacao?descricao=PESSIMO",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"estados-conservacao"
+									],
+									"query": [
+										{
+											"key": "descricao",
+											"value": "PESSIMO"
+										}
+									]
+								},
+								"description": "Permite realizar buscas query strings por qualquer campo da tabela 'patrimonio.estado_conservacao'"
+							},
+							"response": [
+								{
+									"name": "Listar",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{host}}/estados-conservacao?descricao=PESSIMO",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"estados-conservacao"
+											],
+											"query": [
+												{
+													"key": "descricao",
+													"value": "PESSIMO"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "928"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"3a0-XZOLcTh3cgiXnqjhXsN54ISB1qA\""
+										},
+										{
+											"key": "Date",
+											"value": "Fri, 17 Nov 2023 13:37:55 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "[\n    {\n        \"id\": 172,\n        \"created\": \"2021-10-28T17:33:35.343Z\",\n        \"created_by\": \"geracao_cliente\",\n        \"updated\": \"2022-07-13T12:30:27.750Z\",\n        \"updated_by\": \"\",\n        \"database_id\": \"1\",\n        \"deleted\": true,\n        \"integracao_id\": \"1214\",\n        \"uuid\": \"a0d7b74e-bfc9-430b-b874-51d360121c5b\",\n        \"descricao\": \"PESSIMO\",\n        \"percentual_conservacao\": \"10\",\n        \"last_saved_by_integration\": false\n    },\n    {\n        \"id\": 236,\n        \"created\": \"2022-07-13T12:30:52.711Z\",\n        \"created_by\": \"\",\n        \"updated\": \"2022-07-13T12:30:58.493Z\",\n        \"updated_by\": \"\",\n        \"database_id\": \"1\",\n        \"deleted\": true,\n        \"integracao_id\": null,\n        \"uuid\": \"fa57f1a3-805a-450c-8722-1b0ea1d72e2b\",\n        \"descricao\": \"PESSIMO\",\n        \"percentual_conservacao\": \"105\",\n        \"last_saved_by_integration\": false\n    },\n    {\n        \"id\": 237,\n        \"created\": \"2022-07-13T12:31:08.100Z\",\n        \"created_by\": \"\",\n        \"updated\": \"2022-07-13T12:31:18.757Z\",\n        \"updated_by\": \"\",\n        \"database_id\": \"1\",\n        \"deleted\": true,\n        \"integracao_id\": null,\n        \"uuid\": \"c843b49b-dc74-44c9-a4c4-81c0f2239017\",\n        \"descricao\": \"PESSIMO\",\n        \"percentual_conservacao\": \"10\",\n        \"last_saved_by_integration\": false\n    }\n]"
+								}
+							]
+						},
+						{
+							"name": "Recuperar por ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/estados-conservacao/:id",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"estados-conservacao",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "172"
+										}
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Recuperar por ID",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{host}}/estados-conservacao/:id",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"estados-conservacao",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "172"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "319"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"13f-ijWpjWEg4zgpjpaETDoiZ8KLS+o\""
+										},
+										{
+											"key": "Date",
+											"value": "Fri, 17 Nov 2023 13:38:14 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"id\": 172,\n    \"created\": \"2021-10-28T17:33:35.343Z\",\n    \"created_by\": \"geracao_cliente\",\n    \"updated\": \"2022-07-13T12:30:27.750Z\",\n    \"updated_by\": \"\",\n    \"database_id\": \"1\",\n    \"deleted\": true,\n    \"integracao_id\": \"1214\",\n    \"uuid\": \"a0d7b74e-bfc9-430b-b874-51d360121c5b\",\n    \"descricao\": \"PESSIMO\",\n    \"percentual_conservacao\": \"10\",\n    \"last_saved_by_integration\": false\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Tipos de Aquisição",
+					"item": [
+						{
+							"name": "Listar",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/tipos-aquisicao?classificacao=COMPRAS",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"tipos-aquisicao"
+									],
+									"query": [
+										{
+											"key": "classificacao",
+											"value": "COMPRAS"
+										}
+									]
+								},
+								"description": "Permite realizar buscas query strings por qualquer campo da tabela 'patrimonio.tipo_aquisicao'"
+							},
+							"response": [
+								{
+									"name": "Listar",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{host}}/tipos-aquisicao?classificacao=COMPRAS",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"tipos-aquisicao"
+											],
+											"query": [
+												{
+													"key": "classificacao",
+													"value": "COMPRAS"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1228"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"4cc-+GZRABiLGercxrM2UrYxm5bp5pI\""
+										},
+										{
+											"key": "Date",
+											"value": "Fri, 17 Nov 2023 13:41:41 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "[\n    {\n        \"id\": 228,\n        \"created\": \"2021-11-01T17:33:17.298Z\",\n        \"created_by\": \"Administrador Teste alterado\",\n        \"updated\": null,\n        \"updated_by\": null,\n        \"database_id\": \"1\",\n        \"deleted\": false,\n        \"integracao_id\": \"1662\",\n        \"uuid\": \"ebdd0993-f891-4f22-b220-e19d68107713\",\n        \"classificacao\": \"COMPRAS\",\n        \"descricao\": \"Compras - teste\",\n        \"last_saved_by_integration\": true\n    },\n    {\n        \"id\": 223,\n        \"created\": \"2021-10-28T17:33:35.343Z\",\n        \"created_by\": \"geracao_cliente\",\n        \"updated\": null,\n        \"updated_by\": null,\n        \"database_id\": \"1\",\n        \"deleted\": false,\n        \"integracao_id\": null,\n        \"uuid\": \"1a1107be-35a1-41d3-98af-db4f9abad2d0\",\n        \"classificacao\": \"COMPRAS\",\n        \"descricao\": \"Compras\",\n        \"last_saved_by_integration\": null\n    },\n    {\n        \"id\": 295,\n        \"created\": \"2023-09-30T05:35:27.909Z\",\n        \"created_by\": \"Administrador Teste alterado\",\n        \"updated\": null,\n        \"updated_by\": null,\n        \"database_id\": \"1\",\n        \"deleted\": false,\n        \"integracao_id\": \"3811\",\n        \"uuid\": \"eaa4ffc8-bd36-4294-80b5-bd78cce8c258\",\n        \"classificacao\": \"COMPRAS\",\n        \"descricao\": \"Compra\",\n        \"last_saved_by_integration\": true\n    },\n    {\n        \"id\": 298,\n        \"created\": \"2023-09-30T05:35:28.053Z\",\n        \"created_by\": \"Administrador Teste alterado\",\n        \"updated\": null,\n        \"updated_by\": null,\n        \"database_id\": \"1\",\n        \"deleted\": false,\n        \"integracao_id\": \"3938\",\n        \"uuid\": \"8c88cc54-eb5d-413f-873f-5f09926f6fca\",\n        \"classificacao\": \"COMPRAS\",\n        \"descricao\": \"Outras\",\n        \"last_saved_by_integration\": true\n    }\n]"
+								}
+							]
+						},
+						{
+							"name": "Recuperar por ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/tipos-aquisicao/:id",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"tipos-aquisicao",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "227"
+										}
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Recuperar por ID",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{host}}/tipos-aquisicao/:id",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"tipos-aquisicao",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "228"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "316"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"13c-M96n9Nim95Ua2XRlUN1YxQ2NXjE\""
+										},
+										{
+											"key": "Date",
+											"value": "Fri, 17 Nov 2023 13:41:49 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"id\": 228,\n    \"created\": \"2021-11-01T17:33:17.298Z\",\n    \"created_by\": \"Administrador Teste alterado\",\n    \"updated\": null,\n    \"updated_by\": null,\n    \"database_id\": \"1\",\n    \"deleted\": false,\n    \"integracao_id\": \"1662\",\n    \"uuid\": \"ebdd0993-f891-4f22-b220-e19d68107713\",\n    \"classificacao\": \"COMPRAS\",\n    \"descricao\": \"Compras - teste\",\n    \"last_saved_by_integration\": true\n}"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "apikey",
+		"apikey": [
+			{
+				"key": "value",
+				"value": "{{apiKey}}",
+				"type": "string"
+			},
+			{
+				"key": "key",
+				"value": "x-api-key",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}

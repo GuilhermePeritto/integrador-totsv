@@ -1,0 +1,1104 @@
+{
+  "openapi": "3.0.1",
+  "paths": {
+    "/responsaveis": {
+      "post": {
+        "tags": ["Responsáveis"],
+        "operationId": "Criar",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "cpf": "00000000000",    
+                "nome": "Nome Responsável",
+                "telefone": "48999991000"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Registro criado",
+            "content": {
+              "application/json": {
+                "example": {
+                  "cpf": "00000000000",
+                  "nome": "Nome Responsável",
+                  "telefone": "48999991000",
+                  "uuid": "534ad991-6d06-4136-9037-9adb63b98e92",
+                  "last_saved_by_integration": false,
+                  "deleted": false,
+                  "created": "2023-11-30T03:23:31.222Z",
+                  "created_by": "INTEGRADOR_MXM",
+                  "database_id": 1,
+                  "updated": null,
+                  "updated_by": null,
+                  "funcao": null,
+                  "matricula": null,
+                  "integracao_id": null,
+                  "celular": null,
+                  "email": null,
+                  "bairro": null,
+                  "cep": null,
+                  "compl_endereco": null,
+                  "logradouro": null,
+                  "numero": null,
+                  "site": null,
+                  "cidade_id": null,
+                  "id": 2357
+                }
+              }
+            }            
+          }
+        }
+      },
+      "get": {
+        "tags": ["Responsáveis"],
+        "operationId": "Listar",        
+        "parameters": [
+          {
+            "in": "query",
+            "description": "Filtre por qualquer campo da tabela 'patrimonio.responsavel'",
+            "name": "integracao_id",
+            "schema": {
+              "example": "CAROLINECORREA"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                      "id": 2243,
+                      "created": "2023-11-07T20:05:01.368Z",
+                      "created_by": "INTEGRADOR_MXM",
+                      "updated": null,
+                      "updated_by": null,
+                      "cpf": "00000000000",
+                      "database_id": "1",
+                      "funcao": null,
+                      "matricula": null,
+                      "nome": "Caroline Lopes Correa",
+                      "deleted": false,
+                      "uuid": "47a1b74c-8ef3-4623-b93f-7cbc53a93373",
+                      "integracao_id": "CAROLINECORREA",
+                      "last_saved_by_integration": true,
+                      "celular": null,
+                      "email": null,
+                      "bairro": null,
+                      "cep": null,
+                      "compl_endereco": null,
+                      "logradouro": null,
+                      "numero": null,
+                      "site": null,
+                      "telefone": null,
+                      "cidade_id": null
+                  }
+              ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/responsaveis/{id}": {
+      "get": {
+        "tags": ["Responsáveis"],
+        "operationId": "Recuperar",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ID",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "example": 2243
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": 2243,
+                  "created": "2023-11-07T20:05:01.368Z",
+                  "created_by": "INTEGRADOR_MXM",
+                  "updated": null,
+                  "updated_by": null,
+                  "cpf": "00000000000",
+                  "database_id": "1",
+                  "funcao": null,
+                  "matricula": null,
+                  "nome": "Caroline Lopes Correa",
+                  "deleted": false,
+                  "uuid": "47a1b74c-8ef3-4623-b93f-7cbc53a93373",
+                  "integracao_id": "CAROLINECORREA",
+                  "last_saved_by_integration": true,
+                  "celular": null,
+                  "email": null,
+                  "bairro": null,
+                  "cep": null,
+                  "compl_endereco": null,
+                  "logradouro": null,
+                  "numero": null,
+                  "site": null,
+                  "telefone": null,
+                  "cidade_id": null
+              }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": ["Responsáveis"],
+        "operationId": "Alterar",
+        "description": "Permite alterar qualquer campo da tabela 'patrimonio.responsavel'",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ID",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "example": 228
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "cpf": "11111111111"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Registro alterado",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": 2357,
+                  "created": "2023-11-30T03:23:31.222Z",
+                  "created_by": "INTEGRADOR_MXM",
+                  "updated": "2023-11-30T03:24:02.653Z",
+                  "updated_by": "INTEGRADOR_MXM",
+                  "cpf": "11111111111",
+                  "database_id": "1",
+                  "funcao": null,
+                  "matricula": null,
+                  "nome": "Nome Responsável",
+                  "deleted": false,
+                  "uuid": "534ad991-6d06-4136-9037-9adb63b98e92",
+                  "integracao_id": null,
+                  "last_saved_by_integration": false,
+                  "celular": null,
+                  "email": null,
+                  "bairro": null,
+                  "cep": null,
+                  "compl_endereco": null,
+                  "logradouro": null,
+                  "numero": null,
+                  "site": null,
+                  "telefone": "48999991000",
+                  "cidade_id": null
+                }
+              }
+            }            
+          }
+        }
+      },
+      
+      "delete": {
+        "tags": ["Responsáveis"],
+        "operationId": "Deletar",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ID",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "example": 228
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Registro deletado"            
+          }
+        }
+      }
+    },
+    "/localizacoes": {
+      "post": {
+        "tags": ["Localizações"],
+        "operationId": "Criar",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "descricao": "Teste",    
+                "possui_itens": false,
+                "nivel": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Registro criado",
+            "content": {
+              "application/json": {
+                "example": {
+                  "descricao": "Teste",
+                  "possui_itens": false,
+                  "nivel": 1,
+                  "uuid": "3b8705ad-61da-495d-91e4-62cc89e0b084",
+                  "last_saved_by_integration": false,
+                  "deleted": false,
+                  "created": "2023-11-30T03:20:43.282Z",
+                  "created_by": "INTEGRADOR_MXM",
+                  "database_id": 1,
+                  "updated": null,
+                  "updated_by": null,
+                  "unidade_id": null,
+                  "localizacao_pai_id": null,
+                  "responsavel_id": null,
+                  "codigo_contabil": null,
+                  "ordem_hierarquica": null,
+                  "integracao_id": null,
+                  "bairro": null,
+                  "cep": null,
+                  "compl_endereco": null,
+                  "logradouro": null,
+                  "numero": null,
+                  "cidade_id": null,
+                  "email": null,
+                  "telefone": null,
+                  "organograma_id": null,
+                  "celular": null,
+                  "id": 7268
+              }
+              }
+            }            
+          }
+        }
+      },
+      "get": {
+        "tags": ["Localizações"],
+        "operationId": "Listar",
+        "parameters": [          
+          {
+            "in": "query",
+            "description": "Filtre por qualquer campo da tabela 'patrimonio.localizacoes'",
+            "name": "responsavel_id",
+            "schema": {
+              "example": "646"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                      "id": 3515,
+                      "created": "2021-12-03T13:48:50.276Z",
+                      "created_by": "Administrador Teste alterado",
+                      "updated": "2022-01-04T17:00:47.746Z",
+                      "updated_by": "Administrador Teste alterado",
+                      "database_id": "1",
+                      "descricao": "Teste mobile",
+                      "unidade_id": "1",
+                      "localizacao_pai_id": null,
+                      "possui_itens": false,
+                      "responsavel_id": "646",
+                      "deleted": true,
+                      "uuid": "f5aa808c-1888-4afd-9f11-4641ecfbd148",
+                      "codigo_contabil": null,
+                      "ordem_hierarquica": null,
+                      "integracao_id": null,
+                      "last_saved_by_integration": false,
+                      "bairro": null,
+                      "cep": null,
+                      "compl_endereco": null,
+                      "logradouro": null,
+                      "numero": null,
+                      "cidade_id": null,
+                      "email": null,
+                      "telefone": null,
+                      "nivel": null,
+                      "organograma_id": "2262",
+                      "celular": null
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/localizacoes/{id}": {
+      "get": {
+        "tags": ["Localizações"],
+        "operationId": "Recuperar",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ID",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "example": 3515
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": 3515,
+                  "created": "2021-12-03T13:48:50.276Z",
+                  "created_by": "Administrador Teste alterado",
+                  "updated": "2022-01-04T17:00:47.746Z",
+                  "updated_by": "Administrador Teste alterado",
+                  "database_id": "1",
+                  "descricao": "Teste mobile",
+                  "unidade_id": "1",
+                  "localizacao_pai_id": null,
+                  "possui_itens": false,
+                  "responsavel_id": "646",
+                  "deleted": true,
+                  "uuid": "f5aa808c-1888-4afd-9f11-4641ecfbd148",
+                  "codigo_contabil": null,
+                  "ordem_hierarquica": null,
+                  "integracao_id": null,
+                  "last_saved_by_integration": false,
+                  "bairro": null,
+                  "cep": null,
+                  "compl_endereco": null,
+                  "logradouro": null,
+                  "numero": null,
+                  "cidade_id": null,
+                  "email": null,
+                  "telefone": null,
+                  "nivel": null,
+                  "organograma_id": "2262",
+                  "celular": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": ["Localizações"],
+        "operationId": "Alterar",
+        "description": "Permite alterar qualquer campo da tabela 'patrimonio.localizacoes'",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ID",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "example": 228
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "descricao": "Teste UPDATE"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Registro alterado",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": 7268,
+                  "created": "2023-11-30T03:20:43.282Z",
+                  "created_by": "INTEGRADOR_MXM",
+                  "updated": "2023-11-30T03:21:25.949Z",
+                  "updated_by": "INTEGRADOR_MXM",
+                  "database_id": "1",
+                  "descricao": "Teste UPDATE",
+                  "unidade_id": null,
+                  "localizacao_pai_id": null,
+                  "possui_itens": false,
+                  "responsavel_id": null,
+                  "deleted": false,
+                  "uuid": "3b8705ad-61da-495d-91e4-62cc89e0b084",
+                  "codigo_contabil": null,
+                  "ordem_hierarquica": null,
+                  "integracao_id": null,
+                  "last_saved_by_integration": false,
+                  "bairro": null,
+                  "cep": null,
+                  "compl_endereco": null,
+                  "logradouro": null,
+                  "numero": null,
+                  "cidade_id": null,
+                  "email": null,
+                  "telefone": null,
+                  "nivel": "1",
+                  "organograma_id": null,
+                  "celular": null
+                }
+              }
+            }            
+          }
+        }
+      },      
+      "delete": {
+        "tags": ["Localizações"],
+        "operationId": "Deletar",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ID",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "example": 228
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Registro deletado"            
+          }
+        }      
+      }
+    },
+    "/tipos-aquisicao": {
+      "get": {
+        "tags": ["Tipos de Aquisição"],
+        "operationId": "Listar",
+        "parameters": [          
+          {
+            "in": "query",
+            "description": "Filtre por qualquer campo da tabela 'patrimonio.tipo_aquisicao'",
+            "name": "classificacao",
+            "schema": {
+              "example": "COMPRAS"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                      "id": 228,
+                      "created": "2021-11-01T17:33:17.298Z",
+                      "created_by": "Administrador Teste alterado",
+                      "updated": null,
+                      "updated_by": null,
+                      "database_id": "1",
+                      "deleted": false,
+                      "integracao_id": "1662",
+                      "uuid": "ebdd0993-f891-4f22-b220-e19d68107713",
+                      "classificacao": "COMPRAS",
+                      "descricao": "Compras - teste",
+                      "last_saved_by_integration": true
+                  },
+                  {
+                      "id": 223,
+                      "created": "2021-10-28T17:33:35.343Z",
+                      "created_by": "geracao_cliente",
+                      "updated": null,
+                      "updated_by": null,
+                      "database_id": "1",
+                      "deleted": false,
+                      "integracao_id": null,
+                      "uuid": "1a1107be-35a1-41d3-98af-db4f9abad2d0",
+                      "classificacao": "COMPRAS",
+                      "descricao": "Compras",
+                      "last_saved_by_integration": null
+                  },
+                  {
+                      "id": 295,
+                      "created": "2023-09-30T05:35:27.909Z",
+                      "created_by": "Administrador Teste alterado",
+                      "updated": null,
+                      "updated_by": null,
+                      "database_id": "1",
+                      "deleted": false,
+                      "integracao_id": "3811",
+                      "uuid": "eaa4ffc8-bd36-4294-80b5-bd78cce8c258",
+                      "classificacao": "COMPRAS",
+                      "descricao": "Compra",
+                      "last_saved_by_integration": true
+                  },
+                  {
+                      "id": 298,
+                      "created": "2023-09-30T05:35:28.053Z",
+                      "created_by": "Administrador Teste alterado",
+                      "updated": null,
+                      "updated_by": null,
+                      "database_id": "1",
+                      "deleted": false,
+                      "integracao_id": "3938",
+                      "uuid": "8c88cc54-eb5d-413f-873f-5f09926f6fca",
+                      "classificacao": "COMPRAS",
+                      "descricao": "Outras",
+                      "last_saved_by_integration": true
+                  }
+              ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tipos-aquisicao/{id}": {
+      "get": {
+        "tags": ["Tipos de Aquisição"],
+        "operationId": "Recuperar",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ID",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "example": 228
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": 228,
+                  "created": "2021-11-01T17:33:17.298Z",
+                  "created_by": "Administrador Teste alterado",
+                  "updated": null,
+                  "updated_by": null,
+                  "database_id": "1",
+                  "deleted": false,
+                  "integracao_id": "1662",
+                  "uuid": "ebdd0993-f891-4f22-b220-e19d68107713",
+                  "classificacao": "COMPRAS",
+                  "descricao": "Compras - teste",
+                  "last_saved_by_integration": true
+              }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estados-conservacao": {
+      "post": {
+        "tags": ["Estados de Conservação"],
+        "operationId": "Criar",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {    
+                "descricao": "BOM",
+                "percentual_conservacao": "50"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Registro criado",
+            "content": {
+              "application/json": {
+                "example": {
+                  "descricao": "BOM",
+                  "percentual_conservacao": "50",
+                  "uuid": "59f7e7a3-5036-4f9c-a38b-d459136e420a",
+                  "last_saved_by_integration": false,
+                  "deleted": false,
+                  "created": "2023-11-30T03:16:43.447Z",
+                  "created_by": "INTEGRADOR_MXM",
+                  "database_id": 1,
+                  "updated": null,
+                  "updated_by": null,
+                  "integracao_id": null,
+                  "id": 291
+                }
+              }
+            }            
+          }
+        }
+      },      
+      "get": {
+        "tags": ["Estados de Conservação"],
+        "operationId": "Listar",
+        "parameters": [          
+          {
+            "in": "query",
+            "description": "Filtre por qualquer campo da tabela 'patrimonio.estado_conservacao'",
+            "name": "descricao",
+            "schema": {
+              "example": "PESSIMO"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                      "id": 172,
+                      "created": "2021-10-28T17:33:35.343Z",
+                      "created_by": "geracao_cliente",
+                      "updated": "2022-07-13T12:30:27.750Z",
+                      "updated_by": "",
+                      "database_id": "1",
+                      "deleted": true,
+                      "integracao_id": "1214",
+                      "uuid": "a0d7b74e-bfc9-430b-b874-51d360121c5b",
+                      "descricao": "PESSIMO",
+                      "percentual_conservacao": "10",
+                      "last_saved_by_integration": false
+                  },
+                  {
+                      "id": 236,
+                      "created": "2022-07-13T12:30:52.711Z",
+                      "created_by": "",
+                      "updated": "2022-07-13T12:30:58.493Z",
+                      "updated_by": "",
+                      "database_id": "1",
+                      "deleted": true,
+                      "integracao_id": null,
+                      "uuid": "fa57f1a3-805a-450c-8722-1b0ea1d72e2b",
+                      "descricao": "PESSIMO",
+                      "percentual_conservacao": "105",
+                      "last_saved_by_integration": false
+                  },
+                  {
+                      "id": 237,
+                      "created": "2022-07-13T12:31:08.100Z",
+                      "created_by": "",
+                      "updated": "2022-07-13T12:31:18.757Z",
+                      "updated_by": "",
+                      "database_id": "1",
+                      "deleted": true,
+                      "integracao_id": null,
+                      "uuid": "c843b49b-dc74-44c9-a4c4-81c0f2239017",
+                      "descricao": "PESSIMO",
+                      "percentual_conservacao": "10",
+                      "last_saved_by_integration": false
+                  }
+              ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estados-conservacao/{id}": {
+      "get": {
+        "tags": ["Estados de Conservação"],
+        "operationId": "Recuperar",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ID",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "example": 172
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": 172,
+                  "created": "2021-10-28T17:33:35.343Z",
+                  "created_by": "geracao_cliente",
+                  "updated": "2022-07-13T12:30:27.750Z",
+                  "updated_by": "",
+                  "database_id": "1",
+                  "deleted": true,
+                  "integracao_id": "1214",
+                  "uuid": "a0d7b74e-bfc9-430b-b874-51d360121c5b",
+                  "descricao": "PESSIMO",
+                  "percentual_conservacao": "10",
+                  "last_saved_by_integration": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": ["Estados de Conservação"],
+        "operationId": "Alterar",
+        "description": "Permite alterar qualquer campo da tabela 'patrimonio.estado_conservacao'",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ID",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "example": 228
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "descricao": "VENCIDO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Registro alterado",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": 291,
+                  "created": "2023-11-30T03:16:43.447Z",
+                  "created_by": "INTEGRADOR_MXM",
+                  "updated": "2023-11-30T03:17:40.329Z",
+                  "updated_by": "INTEGRADOR_MXM",
+                  "database_id": "1",
+                  "deleted": false,
+                  "integracao_id": null,
+                  "uuid": "59f7e7a3-5036-4f9c-a38b-d459136e420a",
+                  "descricao": "VENCIDO",
+                  "percentual_conservacao": "50",
+                  "last_saved_by_integration": false
+                }
+              }
+            }            
+          }
+        }
+      },
+      
+      "delete": {
+        "tags": ["Estados de Conservação"],
+        "operationId": "Deletar",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ID",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "example": 228
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Registro deletado"            
+          }
+        }
+      }
+    },
+    "/patrimonios": {
+      "post": {
+        "tags": ["Patrimônios"],
+        "operationId": "Criar",        
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "data_aquisicao": "2023-11-28",
+                "data_operacao": "2023-11-28",
+                "observacao": "obs",
+                "situacao": "EM_USO",
+                "conservacao": "OTIMO",
+                "data_inicio_depreciacao": "2023-11-28",
+                "valor_aquisicao": "2500.00",
+                "valor_depreciavel": "2500.00",
+                "uuid": "ffb9fde2-0ef8-46cf-b403-ffc9e9417a34",
+                "last_saved_by_integration": false,
+                "deleted": false,
+                "created": "2023-11-28T23:50:05.354Z",
+                "created_by": "INTEGRADOR_MXM",
+                "database_id": 1,
+                "updated": null,
+                "updated_by": null,
+                "valor": null,
+                "id": 146263
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Registro criado",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": 146263,
+                  "created": "2023-11-28T23:50:05.354Z",
+                  "created_by": "INTEGRADOR_MXM",
+                  "updated": "2023-11-29T00:00:36.430Z",
+                  "updated_by": "INTEGRADOR_MXM",
+                  "data_aquisicao": "2023-11-28",
+                  "data_operacao": "2023-11-28",
+                  "database_id": "1",
+                  "observacao": "testando crud api - update",
+                  "valor": null,
+                  "situacao": "EM_USO",
+                  "conservacao": "OTIMO",
+                  "data_inicio_depreciacao": "2023-11-28",
+                  "valor_aquisicao": "2500.00",
+                  "valor_depreciavel": "2500.00",
+                  "last_saved_by_integration": false
+                }
+              }
+            }            
+          }
+        }
+      },
+      "get": {
+        "tags": ["Patrimônios"],
+        "operationId": "Listar",
+        "parameters": [          
+          {
+            "in": "query",
+            "description": "Filtre por qualquer campo da tabela 'patrimonio.patrimonios'",
+            "name": "situacao",
+            "schema": {
+              "example": "EM_USO"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                      "id": 113318,
+                      "created": "2022-08-03T17:52:22.678Z",
+                      "created_by": "Administrador Teste alterado",
+                      "updated": "2022-10-24T13:29:56.427Z",
+                      "updated_by": "Administrador Teste alterado",
+                      "data_aquisicao": "2022-08-03",
+                      "data_operacao": "2022-08-03",
+                      "database_id": "1",
+                      "observacao": null,
+                      "valor": null,
+                      "situacao": "EM_USO",
+                      "conservacao": "OTIMO",
+                      "data_inicio_depreciacao": "2022-08-03",
+                      "valor_aquisicao": "2500.00",
+                      "valor_depreciavel": "2500.00",
+                      "last_saved_by_integration": false
+                  },
+                  {
+                      "id": 113356,
+                      "created": "2022-11-30T18:56:06.518Z",
+                      "created_by": "",
+                      "updated": "2023-04-19T19:35:26.512Z",
+                      "updated_by": "Administrador Teste alterado",
+                      "data_aquisicao": "2001-01-01",
+                      "data_operacao": "2022-11-30",
+                      "database_id": "1",
+                      "observacao": null,
+                      "valor": null,
+                      "situacao": "EM_USO",
+                      "conservacao": "OTIMO",
+                      "data_inicio_depreciacao": "2002-02-02",
+                      "valor_aquisicao": "1500.00",
+                      "valor_depreciavel": "2.00",
+                      "last_saved_by_integration": false
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/patrimonios/{id}": {      
+      "get": {
+        "tags": ["Patrimônios"],
+        "operationId": "Recuperar",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ID",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "example": 228
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": 113318,
+                  "created": "2022-08-03T17:52:22.678Z",
+                  "created_by": "Administrador Teste alterado",
+                  "updated": "2022-10-24T13:29:56.427Z",
+                  "updated_by": "Administrador Teste alterado",
+                  "data_aquisicao": "2022-08-03",
+                  "data_operacao": "2022-08-03",
+                  "database_id": "1",
+                  "observacao": null,
+                  "valor": null,
+                  "situacao": "EM_USO",
+                  "conservacao": "OTIMO",
+                  "data_inicio_depreciacao": "2022-08-03",
+                  "valor_aquisicao": "2500.00",
+                  "valor_depreciavel": "2500.00",
+                  "last_saved_by_integration": false
+                }
+              }
+            }
+          }
+        }
+      },      
+      "patch": {
+        "tags": ["Patrimônios"],
+        "operationId": "Alterar",
+        "description": "Permite alterar qualquer campo da tabela 'patrimonio.patrimonios'",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ID",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "example": 228
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "observacao": "xpto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Registro alterado",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": 146263,
+                  "created": "2023-11-28T23:50:05.354Z",
+                  "created_by": "INTEGRADOR_MXM",
+                  "updated": "2023-11-29T00:00:36.430Z",
+                  "updated_by": "INTEGRADOR_MXM",
+                  "data_aquisicao": "2023-11-28",
+                  "data_operacao": "2023-11-28",
+                  "database_id": "1",
+                  "observacao": "testando crud api - update",
+                  "valor": null,
+                  "situacao": "EM_USO",
+                  "conservacao": "OTIMO",
+                  "data_inicio_depreciacao": "2023-11-28",
+                  "valor_aquisicao": "2500.00",
+                  "valor_depreciavel": "2500.00",
+                  "last_saved_by_integration": false
+                }
+              }
+            }            
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Patrimônios"],
+        "operationId": "Deletar",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ID",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "example": 228
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Registro deletado"            
+          }
+        }
+      }
+    }
+  },
+  "info": {
+    "title": "Atualiza Sistemas - Integrador MXM",
+    "description": "",
+    "version": "0.1",
+    "contact": {
+      
+    },
+    "x-logo": {
+      "url": "/docs/logo",
+      "backgroundColor": "#FFFFFF",
+      "altText": "Atualiza Sistemas",
+      "href": "https://atualizasistemas.com.br/"
+    }
+  },
+  "tags": [
+    
+  ],
+  "servers": [
+    
+  ],
+  "components": {
+    "schemas": {
+      
+    },
+    "securitySchemes": {
+      "apiKey": {
+        "type": "apiKey",
+        "name": "x-api-key",
+        "in": "header",
+        "description": "Solicite sua apiKey"
+      }
+    }
+  },
+  "security": [
+    {
+      "apiKey": []
+    }
+  ]
+}

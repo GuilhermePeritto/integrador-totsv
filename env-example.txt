@@ -1,0 +1,42 @@
+# BANCO DE DADOS ##############################################
+
+DB_HOST=127.0.0.1
+DB_USERNAME=postgres
+DB_PASSWORD=12345
+DB_DATABASE=patrimoniodb
+DB_PORT=5432
+DB_ENABLE_LOG=false
+IS_DEV=true
+
+# Totvs #######################################################
+CARGA_INICIAL_TOTVS=true
+INTEGRADOR_TOTVS_IS_DISABLED=false
+TOTVS_INTERVAL_CRON_EXPRESSION="0 * * * *" #1 hora
+# TOTVS_INTERVAL_CRON_EXPRESSION="*/10 * * * * *" 10 segundos
+URL_INTEGRACAO_TOTVS=https://portal.senarms.org.br/SenarComprovaV2/api/Totvs/Patrimonio
+INTEGRACAO_TOTVS_HASH=B13554A4082021FC6F798AEF58295649
+
+# Atualiza ####################################################
+
+PATRIMONIO_URL=http://localhost:9000
+PATRIMONIO_DEFAULT_TOKEN='eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJkYXRhYmFzZV9pZCI6NTIsInVuaWRhZGVfaWQiOjIyOSwidXNlcl9pZCI6MjY2LCJpc3MiOiJBdHVhbGl6YSBQYXRyaW1vbmlvIn0.E1N8Cxd7iZzWvhwsCs4XMBV2JeMPx3FB-P1JTU9oEwA'
+
+INTEGRACAO_API_RESPONSAVEL=api/integracao/responsaveis?page=1&rpp=9999
+INTEGRACAO_API_FORNECEDOR=api/integracao/fornecedores?page=1&rpp=9999
+INTEGRACAO_API_MASCARA=api/integracao/mascaras?page=1&rpp=9999
+INTEGRACAO_API_PATRIMONIO=api/integracao/patrimonios?page=1&rpp=9999
+INTEGRACAO_API_LOCALIZACAO=api/integracao/localizacoes?page=1&rpp=9999
+
+PATRIMONIO_DEFAULT_CREATED_BY='INTEGRADOR_TOTVS'
+PATRIMONIO_DEFAULT_LOCALIZACAO_PAI_ID=0 # informar a id de uma localização pai 
+PATRIMONIO_INSERT_TIPO_AQUISICOES_MAX_LENGTH=500
+
+###############################################################
+
+API_KEY=7cbf50f1-bbd8-48c3-aca4-f1d25b54f13f
+
+
+# Docker Compose Variables ####################################
+CI_REGISTRY_IMAGE=registry.gitlab.com/atualiza-team/integrador-totvs
+TAG=latest
+URL=integrador-totvs.atualizasistemas.io

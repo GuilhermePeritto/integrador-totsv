@@ -1,0 +1,205 @@
+---
+variables:
+  IMAGE_DOCKER: docker:23.0.1
+  IMAGE_NODE: node:10.22
+  IMAGE_NODE_SCALA: registry.gitlab.com/atualiza-team/infra/containers/nodejs:latest
+  IMAGE_JAVA_SCALA: registry.gitlab.com/atualiza-team/infra/containers/compile:latest
+  DOMAIN: atualizasistemas.io
+  STACK: "${CI_PROJECT_NAME}-${CI_COMMIT_REF_NAME}"
+  IP_WHITELIST: 0.0.0.0/0
+  APP_NAME: integrador
+  PROD_URL: https://integrador.sescdn.atualizasistemas.io
+stages:
+  - ".pre"
+  - compile
+  - build
+".default-refs":
+  only:
+    refs:
+      - customer-sescdn
+".refs-production":
+  only:
+    refs:
+      - customer-sescdn
+".default-rules":
+  default:
+    - if: $CI_COMMIT_BRANCH == "homologacao" && $ENV == "production"
+      allow_failure: true
+    - if: $CI_COMMIT_BRANCH == "homologacao" && $ENV != "production"
+      allow_failure: true
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: never
+    - if: "$CI_PIPELINE_SOURCE == 'merge_request_event'"
+      when: never
+  refs-test:
+    - if: $CI_COMMIT_TAG !~ "/^$/"
+      when: never
+    - if: $CI_COMMIT_BRANCH != "release" && $CI_COMMIT_BRANCH != "teste-leopoldo"
+      when: never
+    - if: $CI_COMMIT_BRANCH == "release" || $CI_COMMIT_BRANCH == "teste-leopoldo"
+      allow_failure: true
+      when: on_success
+    - if: $CI_COMMIT_BRANCH == "release" || $CI_JOB_NAME == "migrate-database-test"
+      when: always
+  refs-post-test:
+    - if: $CI_COMMIT_TAG !~ "/^$/"
+      when: never
+    - if: $CI_COMMIT_BRANCH != "release" && $CI_COMMIT_BRANCH != "teste-leopoldo"
+      when: never
+    - if: $CI_COMMIT_BRANCH == "release" || $CI_COMMIT_BRANCH == "teste-leopoldo"
+      when: manual
+".compile-node-scala":
+  image: "$IMAGE_NODE_SCALA"
+  stage: compile
+  allow_failure: false
+  interruptible: true
+  except:
+    - schedules
+  before_script: |
+    npm install --prefix front
+    bower install --allow-root --config.cwd=front
+    gulp --gulpfile front/gulpfile.js -cwd front deploy-production
+  retry:
+    max: 2
+    when:
+      - runner_system_failure
+      - stuck_or_timeout_failure
+  tags:
+    - homolog
+".compile-node":
+  image: "$IMAGE_NODE"
+  stage: compile
+  allow_failure: false
+  interruptible: true
+  except:
+    - schedules
+  script: |
+    npm ci
+    npm run build
+  retry:
+    max: 2
+    when:
+      - runner_system_failure
+      - stuck_or_timeout_failure
+  tags:
+    - homolog
+compile-node-scala-prod:
+  only:
+    refs:
+      - customer-sescdn
+    variables:
+      - $BUILD_TYPE == "scala"
+  image: "$IMAGE_NODE_SCALA"
+  stage: compile
+  allow_failure: false
+  interruptible: true
+  except:
+    - schedules
+  before_script: |
+    npm install --prefix front
+    bower install --allow-root --config.cwd=front
+    gulp --gulpfile front/gulpfile.js -cwd front deploy-production
+  retry:
+    max: 2
+    when:
+      - runner_system_failure
+      - stuck_or_timeout_failure
+  tags:
+    - homolog
+  extends:
+    - ".refs-production"
+  script:
+    - gulp --gulpfile front/gulpfile.js -cwd front deploy-production
+  cache:
+    key: node_scala
+    paths:
+      - front/node_modules/
+      - front/app/bower_components/
+  artifacts:
+    paths:
+      - public/*
+compile-node-prod:
+  only:
+    refs:
+      - customer-sescdn
+    variables:
+      - $BUILD_TYPE == "node"
+  image: "$IMAGE_NODE"
+  stage: compile
+  allow_failure: false
+  interruptible: true
+  except:
+    - schedules
+  script: |
+    npm ci
+    npm run build
+  retry:
+    max: 2
+    when:
+      - runner_system_failure
+      - stuck_or_timeout_failure
+  tags:
+    - homolog
+  extends:
+    - ".refs-production"
+  cache:
+    key: node
+    paths:
+      - node_modules/
+  artifacts:
+    paths:
+      - dist/*
+      - node_modules/.prisma
+".build-image":
+  only:
+    refs:
+      - customer-sescdn
+  image: "$IMAGE_DOCKER"
+  stage: build
+  retry:
+    max: 2
+    when:
+      - runner_system_failure
+      - stuck_or_timeout_failure
+  except:
+    - schedules
+  extends:
+    - ".default-refs"
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+    - apk add yq
+  script: |
+    for service in $(docker compose config | yq '.services[]|key');do
+      docker build --build-arg APP=$service -t $CI_REGISTRY_IMAGE/$service:$TAG --network host --no-cache .
+      docker push $CI_REGISTRY_IMAGE/$service:$TAG
+    done
+  tags:
+    - homolog
+build-image-latest:
+  only:
+    refs:
+      - customer-sescdn
+  image: "$IMAGE_DOCKER"
+  stage: build
+  retry:
+    max: 2
+    when:
+      - runner_system_failure
+      - stuck_or_timeout_failure
+  except:
+    - schedules
+  extends:
+    - ".refs-production"
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+    - apk add yq
+  script: |
+    for service in $(docker compose config | yq '.services[]|key');do
+      docker build --build-arg APP=$service -t $CI_REGISTRY_IMAGE/$service:$TAG --network host --no-cache .
+      docker push $CI_REGISTRY_IMAGE/$service:$TAG
+    done
+  tags:
+    - homolog
+  variables:
+    TAG: customersescdn

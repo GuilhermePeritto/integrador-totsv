@@ -1,0 +1,135 @@
+image:
+  repository: registry.gitlab.com/atualiza-team/integrador/mxm
+  tag: latest
+  pullPolicy: Always
+
+replicaCount: 1
+
+labels:
+  owner: atualiza
+  app: integrador-mxm-api
+  tier: api
+  environment: test
+
+#annotations:
+#  pipeline: ${CI_PIPELINE_ID}
+#  version: $CI_COMMIT_REF_SLUG
+
+pdb:
+  enabled: false
+  minAvailable: 1
+
+ports:
+  http:
+    containerPort: ${INTEGRADOR_PORT}
+
+metrics:
+  enabled: false
+
+hpa:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 2
+  targetCPUUtilizationPercentage: 90
+
+livenessProbe:
+  enabled: true
+  initialDelaySeconds: 35
+  type: http
+  path: /mxm/application/health
+  port: ${INTEGRADOR_PORT}
+
+readinessProbe:
+  enabled: true
+  initialDelaySeconds: 35
+  type: http
+  path: /mxm/application/health
+  port: ${INTEGRADOR_PORT}
+
+ingress:
+  enabled: true
+  hosts:
+    - url: integradormxm.sescdn.patrimonio.atualizasistemas.io
+      path: /mxm
+
+resources:
+  limits:
+    cpu: 1000m
+    memory: 256M
+  requests:
+    cpu: 0.2
+    memory: 128M
+
+tolerations:
+  - effect: NoSchedule
+    key: nodegroup
+    operator: Equal
+    value: "applications-prod"
+
+affinity:
+  nodeAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: nodegroup
+              operator: In
+              values:
+                - applications-prod
+            - key: kubernetes.io/arch
+              operator: In
+              values:
+                - amd64
+  podAntiAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchExpressions:
+            - key: app
+              operator: In
+              values:
+                - admin
+        topologyKey: "kubernetes.io/hostname"
+
+config:
+  applicationVars: { }
+  environmentVars:
+    - name: DB_HOST
+      value: '${DB_HOST}'
+    - name: DB_PORT
+      value: 5432
+    - name: DB_USERNAME
+      value: '${DB_USER}'
+    - name: DB_PASSWORD
+      value: '${DB_PASS}'
+    - name: DB_DATABASE
+      value: '${DB_NAME}'
+    - name: DB_LOGGING
+      value: '${DB_LOGGING}'
+    - name: DB_SYNC
+      value: '${DB_SYNC}'
+    - name: JWT_SECRET
+      value: '${JWT_SECRET}'
+    - name: HASH_SALT
+      value: '${HASH_SALT}'
+    - name: PASSWORD_MIN
+      value: '${PASSWORD_MIN}'
+    - name: PASSWORD_MAX
+      value: '${PASSWORD_MAX}'
+    - name: INTEGRADOR_PORT
+      value: '${INTEGRADOR_PORT}'
+    - name: STUDENT_PORT
+      value: '${STUDENT_PORT}'
+
+    - name: PATRIMONIO_DEFAULT_DATABASE_ID
+      value: '22'
+    - name: PATRIMONIO_DEFAULT_UNIDADE_ID
+      value: '193'
+    - name: PATRIMONIO_DEFAULT_CREATED_BY
+      value: 'Integracao-MXM'
+    - name: PATRIMONIO_INSERT_TIPO_AQUISICOES_MAX_LENGTH
+      value: '500'
+    - name: INTEGRADOR_MXM_IS_DISABLED
+      value: 'true'
+    - name: API_KEY
+      value: '9c125cfb-69a1-4070-94d4-318f2c08c7a8'
+    - name: MXM_INTERVAL_CRON_EXPRESSION
+      value: '* * * * *'

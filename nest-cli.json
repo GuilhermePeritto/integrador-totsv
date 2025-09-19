@@ -1,0 +1,500 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "apps/integrador/src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "webpack": true,
+    "tsConfigPath": "apps/integrador/tsconfig.app.json"
+  },
+  "projects": {
+    "database": {
+      "type": "library",
+      "root": "libs/database",
+      "entryFile": "index",
+      "sourceRoot": "libs/database/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/database/tsconfig.lib.json"
+      }
+    },
+    "integrador": {
+      "type": "application",
+      "root": "apps/integrador",
+      "entryFile": "main",
+      "sourceRoot": "apps/integrador/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/integrador/tsconfig.app.json",
+        "assets": [
+          "**/public/**/*"
+        ],
+        "watchAssets": true
+      }
+    },
+    "mxm": {
+      "type": "application",
+      "root": "apps/mxm",
+      "entryFile": "main",
+      "sourceRoot": "apps/mxm/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/mxm/tsconfig.app.json",
+        "assets": ["**/public/**/*"],
+        "watchAssets": true
+      }
+    },
+    
+    "totvs": {
+      "type": "application",
+      "root": "apps/totvs",
+      "entryFile": "main",
+      "sourceRoot": "apps/totvs/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/totvs/tsconfig.app.json",
+        "assets": ["**/public/**/*"],
+        "watchAssets": true
+      }
+    },
+    "unidade": {
+      "type": "library",
+      "root": "libs/unidade",
+      "entryFile": "index",
+      "sourceRoot": "libs/unidade/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/unidade/tsconfig.lib.json"
+      }
+    },
+    "cidade": {
+      "type": "library",
+      "root": "libs/cidade",
+      "entryFile": "index",
+      "sourceRoot": "libs/cidade/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/cidade/tsconfig.lib.json"
+      }
+    },
+    "estado": {
+      "type": "library",
+      "root": "libs/estado",
+      "entryFile": "index",
+      "sourceRoot": "libs/estado/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/estado/tsconfig.lib.json"
+      }
+    },
+    "movimentacao-localizacao": {
+      "type": "library",
+      "root": "libs/movimentacao-localizacao",
+      "entryFile": "index",
+      "sourceRoot": "libs/movimentacao-localizacao/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/movimentacao-localizacao/tsconfig.lib.json"
+      }
+    },
+    "arquivo-baixa": {
+      "type": "library",
+      "root": "libs/arquivo-baixa",
+      "entryFile": "index",
+      "sourceRoot": "libs/arquivo-baixa/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/arquivo-baixa/tsconfig.lib.json"
+      }
+    },
+    "documento-patrimonio": {
+      "type": "library",
+      "root": "libs/documento-patrimonio",
+      "entryFile": "index",
+      "sourceRoot": "libs/documento-patrimonio/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/documento-patrimonio/tsconfig.lib.json"
+      }
+    },
+    "empenho-patrimonio": {
+      "type": "library",
+      "root": "libs/empenho-patrimonio",
+      "entryFile": "index",
+      "sourceRoot": "libs/empenho-patrimonio/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/empenho-patrimonio/tsconfig.lib.json"
+      }
+    },
+    "etiqueta": {
+      "type": "library",
+      "root": "libs/etiqueta",
+      "entryFile": "index",
+      "sourceRoot": "libs/etiqueta/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/etiqueta/tsconfig.lib.json"
+      }
+    },
+    "garantia": {
+      "type": "library",
+      "root": "libs/garantia",
+      "entryFile": "index",
+      "sourceRoot": "libs/garantia/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/garantia/tsconfig.lib.json"
+      }
+    },
+    "grupo-fiscal": {
+      "type": "library",
+      "root": "libs/grupo-fiscal",
+      "entryFile": "index",
+      "sourceRoot": "libs/grupo-fiscal/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/grupo-fiscal/tsconfig.lib.json"
+      }
+    },
+    "grupo-permissao": {
+      "type": "library",
+      "root": "libs/grupo-permissao",
+      "entryFile": "index",
+      "sourceRoot": "libs/grupo-permissao/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/grupo-permissao/tsconfig.lib.json"
+      }
+    },
+    "grupo-permissao-usuario": {
+      "type": "library",
+      "root": "libs/grupo-permissao-usuario",
+      "entryFile": "index",
+      "sourceRoot": "libs/grupo-permissao-usuario/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/grupo-permissao-usuario/tsconfig.lib.json"
+      }
+    },
+    "inventario-envio": {
+      "type": "library",
+      "root": "libs/inventario-envio",
+      "entryFile": "index",
+      "sourceRoot": "libs/inventario-envio/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/inventario-envio/tsconfig.lib.json"
+      }
+    },
+    "inventario-programado": {
+      "type": "library",
+      "root": "libs/inventario-programado",
+      "entryFile": "index",
+      "sourceRoot": "libs/inventario-programado/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/inventario-programado/tsconfig.lib.json"
+      }
+    },
+    "inventario-tag": {
+      "type": "library",
+      "root": "libs/inventario-tag",
+      "entryFile": "index",
+      "sourceRoot": "libs/inventario-tag/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/inventario-tag/tsconfig.lib.json"
+      }
+    },
+    "inventario-tag-item": {
+      "type": "library",
+      "root": "libs/inventario-tag-item",
+      "entryFile": "index",
+      "sourceRoot": "libs/inventario-tag-item/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/inventario-tag-item/tsconfig.lib.json"
+      }
+    },
+    "licenciamento": {
+      "type": "library",
+      "root": "libs/licenciamento",
+      "entryFile": "index",
+      "sourceRoot": "libs/licenciamento/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/licenciamento/tsconfig.lib.json"
+      }
+    },
+    "localizacao-inventario-programado": {
+      "type": "library",
+      "root": "libs/localizacao-inventario-programado",
+      "entryFile": "index",
+      "sourceRoot": "libs/localizacao-inventario-programado/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/localizacao-inventario-programado/tsconfig.lib.json"
+      }
+    },
+    "lote-impressao": {
+      "type": "library",
+      "root": "libs/lote-impressao",
+      "entryFile": "index",
+      "sourceRoot": "libs/lote-impressao/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/lote-impressao/tsconfig.lib.json"
+      }
+    },
+    "lote-impressao-item": {
+      "type": "library",
+      "root": "libs/lote-impressao-item",
+      "entryFile": "index",
+      "sourceRoot": "libs/lote-impressao-item/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/lote-impressao-item/tsconfig.lib.json"
+      }
+    },
+    "lote-impressao-item-tag": {
+      "type": "library",
+      "root": "libs/lote-impressao-item-tag",
+      "entryFile": "index",
+      "sourceRoot": "libs/lote-impressao-item-tag/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/lote-impressao-item-tag/tsconfig.lib.json"
+      }
+    },
+    "malote": {
+      "type": "library",
+      "root": "libs/malote",
+      "entryFile": "index",
+      "sourceRoot": "libs/malote/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/malote/tsconfig.lib.json"
+      }
+    },
+    "manutencao-item": {
+      "type": "library",
+      "root": "libs/manutencao-item",
+      "entryFile": "index",
+      "sourceRoot": "libs/manutencao-item/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/manutencao-item/tsconfig.lib.json"
+      }
+    },
+    "manutencao-orcamento": {
+      "type": "library",
+      "root": "libs/manutencao-orcamento",
+      "entryFile": "index",
+      "sourceRoot": "libs/manutencao-orcamento/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/manutencao-orcamento/tsconfig.lib.json"
+      }
+    },
+    "manutencao-solicitacao": {
+      "type": "library",
+      "root": "libs/manutencao-solicitacao",
+      "entryFile": "index",
+      "sourceRoot": "libs/manutencao-solicitacao/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/manutencao-solicitacao/tsconfig.lib.json"
+      }
+    },
+    "movimentacao-localizacao-item": {
+      "type": "library",
+      "root": "libs/movimentacao-localizacao-item",
+      "entryFile": "index",
+      "sourceRoot": "libs/movimentacao-localizacao-item/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/movimentacao-localizacao-item/tsconfig.lib.json"
+      }
+    },
+    "movimentacao-localizacao-item-tag": {
+      "type": "library",
+      "root": "libs/movimentacao-localizacao-item-tag",
+      "entryFile": "index",
+      "sourceRoot": "libs/movimentacao-localizacao-item-tag/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/movimentacao-localizacao-item-tag/tsconfig.lib.json"
+      }
+    },
+    "nota-fiscal": {
+      "type": "library",
+      "root": "libs/nota-fiscal",
+      "entryFile": "index",
+      "sourceRoot": "libs/nota-fiscal/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/nota-fiscal/tsconfig.lib.json"
+      }
+    },
+    "nota-fiscal-item": {
+      "type": "library",
+      "root": "libs/nota-fiscal-item",
+      "entryFile": "index",
+      "sourceRoot": "libs/nota-fiscal-item/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/nota-fiscal-item/tsconfig.lib.json"
+      }
+    },
+    "parametro": {
+      "type": "library",
+      "root": "libs/parametro",
+      "entryFile": "index",
+      "sourceRoot": "libs/parametro/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/parametro/tsconfig.lib.json"
+      }
+    },
+    "patrimonio-condicao": {
+      "type": "library",
+      "root": "libs/patrimonio-condicao",
+      "entryFile": "index",
+      "sourceRoot": "libs/patrimonio-condicao/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/patrimonio-condicao/tsconfig.lib.json"
+      }
+    },
+    "patrimonio-relacionamento": {
+      "type": "library",
+      "root": "libs/patrimonio-relacionamento",
+      "entryFile": "index",
+      "sourceRoot": "libs/patrimonio-relacionamento/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/patrimonio-relacionamento/tsconfig.lib.json"
+      }
+    },
+    "problema-importacao": {
+      "type": "library",
+      "root": "libs/problema-importacao",
+      "entryFile": "index",
+      "sourceRoot": "libs/problema-importacao/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/problema-importacao/tsconfig.lib.json"
+      }
+    },
+    "produto": {
+      "type": "library",
+      "root": "libs/produto",
+      "entryFile": "index",
+      "sourceRoot": "libs/produto/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/produto/tsconfig.lib.json"
+      }
+    },
+    "produto-acabado": {
+      "type": "library",
+      "root": "libs/produto-acabado",
+      "entryFile": "index",
+      "sourceRoot": "libs/produto-acabado/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/produto-acabado/tsconfig.lib.json"
+      }
+    },
+    "produto-caracteristica": {
+      "type": "library",
+      "root": "libs/produto-caracteristica",
+      "entryFile": "index",
+      "sourceRoot": "libs/produto-caracteristica/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/produto-caracteristica/tsconfig.lib.json"
+      }
+    },
+    "produto-tag": {
+      "type": "library",
+      "root": "libs/produto-tag",
+      "entryFile": "index",
+      "sourceRoot": "libs/produto-tag/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/produto-tag/tsconfig.lib.json"
+      }
+    },
+    "reavaliacao-item": {
+      "type": "library",
+      "root": "libs/reavaliacao-item",
+      "entryFile": "index",
+      "sourceRoot": "libs/reavaliacao-item/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/reavaliacao-item/tsconfig.lib.json"
+      }
+    },
+    "registro-evento-patrimonio": {
+      "type": "library",
+      "root": "libs/registro-evento-patrimonio",
+      "entryFile": "index",
+      "sourceRoot": "libs/registro-evento-patrimonio/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/registro-evento-patrimonio/tsconfig.lib.json"
+      }
+    },
+    "registro-impressao": {
+      "type": "library",
+      "root": "libs/registro-impressao",
+      "entryFile": "index",
+      "sourceRoot": "libs/registro-impressao/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/registro-impressao/tsconfig.lib.json"
+      }
+    },
+    "relatorio": {
+      "type": "library",
+      "root": "libs/relatorio",
+      "entryFile": "index",
+      "sourceRoot": "libs/relatorio/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/relatorio/tsconfig.lib.json"
+      }
+    },
+    "remessa": {
+      "type": "library",
+      "root": "libs/remessa",
+      "entryFile": "index",
+      "sourceRoot": "libs/remessa/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/remessa/tsconfig.lib.json"
+      }
+    },
+    "remessa-item": {
+      "type": "library",
+      "root": "libs/remessa-item",
+      "entryFile": "index",
+      "sourceRoot": "libs/remessa-item/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/remessa-item/tsconfig.lib.json"
+      }
+    },
+    "seguro-item": {
+      "type": "library",
+      "root": "libs/seguro-item",
+      "entryFile": "index",
+      "sourceRoot": "libs/seguro-item/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/seguro-item/tsconfig.lib.json"
+      }
+    },
+    "manutencao-tipo": {
+      "type": "library",
+      "root": "libs/manutencao-tipo",
+      "entryFile": "index",
+      "sourceRoot": "libs/manutencao-tipo/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/manutencao-tipo/tsconfig.lib.json"
+      }
+    },
+    "usuario-unidade": {
+      "type": "library",
+      "root": "libs/usuario-unidade",
+      "entryFile": "index",
+      "sourceRoot": "libs/usuario-unidade/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/usuario-unidade/tsconfig.lib.json"
+      }
+    },
+    "common-base": {
+      "type": "library",
+      "root": "libs/common-base",
+      "entryFile": "index",
+      "sourceRoot": "libs/common-base/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/common-base/tsconfig.lib.json"
+      }
+    },
+    "responsavel": {
+      "type": "library",
+      "root": "libs/responsavel",
+      "entryFile": "index",
+      "sourceRoot": "libs/responsavel/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/responsavel/tsconfig.lib.json"
+      }
+    },
+    "controle-sincronizacao-patrimonio-mxm": {
+      "type": "library",
+      "root": "libs/controle-sincronizacao-patrimonio-mxm",
+      "entryFile": "index",
+      "sourceRoot": "libs/controle-sincronizacao-patrimonio-mxm/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/controle-sincronizacao-patrimonio-mxm/tsconfig.lib.json"
+      }
+    }
+  },
+  "monorepo": true,
+  "root": "apps/integrador"
+}

@@ -1,0 +1,135 @@
+image:
+  repository: registry.gitlab.com/atualiza-team/integrador/mxm
+  tag: latest
+  pullPolicy: Always
+
+replicaCount: 1
+
+labels:
+  owner: atualiza
+  app: integrador-mxm-api
+  tier: api
+  environment: test
+
+#annotations:
+#  pipeline: 
+#  version: 
+
+pdb:
+  enabled: false
+  minAvailable: 1
+
+ports:
+  http:
+    containerPort: 3001
+
+metrics:
+  enabled: false
+
+hpa:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 2
+  targetCPUUtilizationPercentage: 90
+
+livenessProbe:
+  enabled: true
+  initialDelaySeconds: 35
+  type: http
+  path: /mxm/application/health
+  port: 3001
+
+readinessProbe:
+  enabled: true
+  initialDelaySeconds: 35
+  type: http
+  path: /mxm/application/health
+  port: 3001
+
+ingress:
+  enabled: true
+  hosts:
+    - url: integradormxm.sescdn.patrimonio.atualizasistemas.io
+      path: /mxm
+
+resources:
+  limits:
+    cpu: 1000m
+    memory: 256M
+  requests:
+    cpu: 0.2
+    memory: 128M
+
+tolerations:
+  - effect: NoSchedule
+    key: nodegroup
+    operator: Equal
+    value: "applications-prod"
+
+affinity:
+  nodeAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: nodegroup
+              operator: In
+              values:
+                - applications-prod
+            - key: kubernetes.io/arch
+              operator: In
+              values:
+                - amd64
+  podAntiAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchExpressions:
+            - key: app
+              operator: In
+              values:
+                - admin
+        topologyKey: "kubernetes.io/hostname"
+
+config:
+  applicationVars: { }
+  environmentVars:
+    - name: DB_HOST
+      value: 'sescdn-atualiza.cfogoskqynev.sa-east-1.rds.amazonaws.com'
+    - name: DB_PORT
+      value: 5432
+    - name: DB_USERNAME
+      value: 'postgres'
+    - name: DB_PASSWORD
+      value: 'WLrzKQgmFJLkCjeC'
+    - name: DB_DATABASE
+      value: 'postgres'
+    - name: DB_LOGGING
+      value: 'true'
+    - name: DB_SYNC
+      value: 'false'
+    - name: JWT_SECRET
+      value: 'DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD'
+    - name: HASH_SALT
+      value: 'OOOOOOOOOOOOOOOOOO'
+    - name: PASSWORD_MIN
+      value: '8'
+    - name: PASSWORD_MAX
+      value: '100'
+    - name: INTEGRADOR_PORT
+      value: '3001'
+    - name: STUDENT_PORT
+      value: '3001'
+
+    - name: PATRIMONIO_DEFAULT_DATABASE_ID
+      value: '22'
+    - name: PATRIMONIO_DEFAULT_UNIDADE_ID
+      value: '193'
+    - name: PATRIMONIO_DEFAULT_CREATED_BY
+      value: 'Integracao-MXM'
+    - name: PATRIMONIO_INSERT_TIPO_AQUISICOES_MAX_LENGTH
+      value: '500'
+    - name: INTEGRADOR_MXM_IS_DISABLED
+      value: 'true'
+    - name: API_KEY
+      value: '9c125cfb-69a1-4070-94d4-318f2c08c7a8'
+    - name: MXM_INTERVAL_CRON_EXPRESSION
+      value: '* * * * *'

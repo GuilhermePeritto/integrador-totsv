@@ -1,0 +1,12 @@
+export enum TipoErroEnum {
+    AUTENTICACAO,
+    PATRIMONIO,
+    LOCALIZACAO,
+    RESPONSAVEL,
+    GARANTIA,
+    BAIXA,
+    ORGANOGRAMA,
+    MASCARA,
+    TIPO_NATUREZA,
+    FORNECEDOR
+}

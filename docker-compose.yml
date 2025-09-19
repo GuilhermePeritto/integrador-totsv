@@ -1,0 +1,69 @@
+version: '3.7'
+
+services:
+  totvs:
+    image: ${CI_REGISTRY_IMAGE}/totvs:${TAG}
+    networks:
+      - integrador
+      - traefik-public
+    environment:
+      - DB_HOST=${DB_HOST}
+      - DB_USERNAME=${DB_USERNAME}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_DATABASE=${DB_DATABASE}
+      - DB_PORT=${DB_PORT}
+      - DB_ENABLE_LOG=${DB_ENABLE_LOG}
+      - IS_DEV=${IS_DEV}
+      - CARGA_INICIAL_TOTVS=${CARGA_INICIAL_TOTVS}
+      - INTEGRADOR_TOTVS_IS_DISABLED=${INTEGRADOR_TOTVS_IS_DISABLED}
+      - TOTVS_INTERVAL_CRON_EXPRESSION=${TOTVS_INTERVAL_CRON_EXPRESSION}
+      - URL_INTEGRACAO_TOTVS=${URL_INTEGRACAO_TOTVS}
+      - INTEGRACAO_TOTVS_HASH=${INTEGRACAO_TOTVS_HASH}
+      - PATRIMONIO_URL=${PATRIMONIO_URL}
+      - PATRIMONIO_DEFAULT_TOKEN=${PATRIMONIO_DEFAULT_TOKEN}
+      - INTEGRACAO_API_RESPONSAVEL=${INTEGRACAO_API_RESPONSAVEL}
+      - INTEGRACAO_API_FORNECEDOR=${INTEGRACAO_API_FORNECEDOR}
+      - INTEGRACAO_API_MASCARA=${INTEGRACAO_API_MASCARA}
+      - INTEGRACAO_API_PATRIMONIO=${INTEGRACAO_API_PATRIMONIO}
+      - INTEGRACAO_API_LOCALIZACAO=${INTEGRACAO_API_LOCALIZACAO}
+      - PATRIMONIO_DEFAULT_CREATED_BY=${PATRIMONIO_DEFAULT_CREATED_BY}
+      - PATRIMONIO_DEFAULT_LOCALIZACAO_PAI_ID=${PATRIMONIO_DEFAULT_LOCALIZACAO_PAI_ID}
+      - PATRIMONIO_INSERT_TIPO_AQUISICOES_MAX_LENGTH=${PATRIMONIO_INSERT_TIPO_AQUISICOES_MAX_LENGTH}
+      - API_KEY=${API_KEY}
+    deploy:
+      mode: replicated
+      replicas: 1
+      resources:
+        limits:
+          memory: 4096M
+      update_config:
+        parallelism: 1
+        delay: 20s
+      restart_policy:
+        delay: 10s
+        max_attempts: 10
+        window: 60s
+      labels:
+        - traefik.enable=true
+        - traefik.docker.network=traefik-public
+        - traefik.constraint-label=traefik-public
+        - traefik.http.middlewares.https-cors-totvs.headers.accesscontrolallowmethods=GET,HEAD,OPTIONS,POST,PUT,PATCH,DELETE
+        - traefik.http.middlewares.https-cors-totvs.headers.accesscontrolalloworiginlist=*
+        - traefik.http.middlewares.https-cors-totvs.headers.accesscontrolallowheaders=*
+        - traefik.http.middlewares.https-cors-totvs.headers.accesscontrolmaxage=100
+        - traefik.http.routers.totvs-http.rule=Host(`${URL}`) && PathPrefix(`/totvs`)
+        - traefik.http.routers.totvs-http.middlewares=https-redirect,https-cors-totvs
+        - traefik.http.routers.totvs-http.entrypoints=http
+        - traefik.http.routers.totvs-https.rule=Host(`${URL}`) && PathPrefix(`/totvs`)
+        - traefik.http.routers.totvs-https.middlewares=https-cors-totvs
+        - traefik.http.routers.totvs-https.entrypoints=https
+        - traefik.http.routers.totvs-https.tls=true
+        - traefik.http.routers.totvs-https.tls.certresolver=le
+        - traefik.http.services.totvs.loadbalancer.server.port=3001
+
+networks:
+  integrador:
+    driver: overlay
+    name: integrador
+  traefik-public:
+    external: true
